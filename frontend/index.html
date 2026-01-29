@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>B.L.A.S.T. | Local Testcase Generator</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m12 14 4-4"/><path d="M3.34 19a10 10 0 1 1 17.32 0"/></svg>
+                BLAST.ai
+            </div>
+            <div class="status-badge">
+                <div class="status-dot"></div>
+                Ollama: <span id="ollama-status">Connecting...</span>
+            </div>
+        </header>
+
+        <div id="chat-results">
+            <div class="message bot-message">
+                Hello! I am your Local Testcase Generator. Enter your requirements or code snippet below, and I'll generate the test cases using <strong>llama3.2</strong>.
+            </div>
+        </div>
+
+        <div class="input-area">
+            <input type="text" id="user-input" placeholder="Type your requirements here... (e.g. 'Create tests for a login function')" autocomplete="off">
+            <button id="send-btn">Generate</button>
+        </div>
+    </div>
+    <script src="app.js"></script>
+</body>
+</html>
