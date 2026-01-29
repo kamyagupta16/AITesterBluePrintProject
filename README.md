@@ -9,10 +9,36 @@ A high-performance, local LLM-powered test case generator built with the **B.L.A
 - **Copy-to-Clipboard**: Quick integration for your workflow.
 - **Markdown Support**: Beautifully formatted test cases.
 
-## 🏗️ Architecture
-- **Layer 1 (Architecture)**: SOPs and technical descriptors.
-- **Layer 2 (Navigation)**: FastAPI backend routing logic.
-- **Layer 3 (Tools)**: Deterministic Python scripts for LLM interaction.
+## 🏗️ Architecture & Workflow
+
+The project follows the **A.N.T. (Agentic, Network, Tool)** 3-layer architecture for deterministic LLM operations.
+
+```mermaid
+graph TD
+    User([User]) -->|Inputs Requirements| UI[Premium Frontend - HTML/JS/CSS]
+    UI -->|POST /api/generate| L2[Layer 2: Navigation - FastAPI]
+    
+    subgraph Architecture_Layers [B.L.A.S.T. System Design]
+        L1[Layer 1: Architecture - SOPs/Logic]
+        L2[Layer 2: Navigation - Server/Router]
+        L3[Layer 3: Tools - Python/Ollama Bridge]
+    end
+    
+    L2 -.->|Consults SOP| L1
+    L2 -->|Wraps with Template| L3
+    L3 -->|REST Request| Ollama[Local Ollama API]
+    Ollama -->|Inference| Model((Llama 3.2))
+    Model -->|Generated Markdown| Ollama
+    Ollama --> L3
+    L3 -->|Structured Response| L2
+    L2 -->|JSON Output| UI
+    UI -->|Stylized Test Cases| User
+```
+
+### Layer Breakdown
+- **Layer 1 (Architecture)**: Standard Operating Procedures (SOPs). Defines the "Golden Rule" for how test cases must be shaped.
+- **Layer 2 (Navigation)**: The decision-making brain (FastAPI). Routes user input, applies prompt templates, and handles error recovery.
+- **Layer 3 (Tools)**: Deterministic, atomic Python scripts. Handles the low-level communication with the local Ollama instance.
 
 ## 🚀 Getting Started
 
